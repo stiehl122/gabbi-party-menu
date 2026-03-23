@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabbi's Birthday Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --parchment: #f5ead8;
+    --crimson: #8b1a1a;
+    --ink: #1c1008;
+    --brown: #6b5030;
+    --muted: #7a6040;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a2015;
+    font-family: 'Cormorant Garamond', serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 20px;
+    min-height: 100vh;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 4in;
+    height: 9in;
+    background: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at 15% 15%, rgba(201,168,76,0.1) 0%, transparent 45%),
+      radial-gradient(ellipse at 85% 85%, rgba(139,26,26,0.07) 0%, transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px #2a2015, 0 0 0 6px var(--gold), 0 20px 50px rgba(0,0,0,0.7);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 0.24in 0.22in 0.20in;
+  }
+
+  .page::before { content: '✦'; position: absolute; top: 10px; left: 12px; font-size: 10px; color: var(--gold); opacity: 0.45; }
+  .page::after  { content: '✦'; position: absolute; bottom: 10px; right: 12px; font-size: 10px; color: var(--gold); opacity: 0.45; }
+  .corner-bl { position: absolute; bottom: 10px; left: 12px; font-size: 10px; color: var(--gold); opacity: 0.45; }
+  .corner-tr { position: absolute; top: 10px; right: 12px; font-size: 10px; color: var(--gold); opacity: 0.45; }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding-bottom: 0.09in;
+    border-bottom: 1px solid var(--gold);
+    margin-bottom: 0.08in;
+    flex-shrink: 0;
+  }
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 5.5pt;
+    letter-spacing: 0.42em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1px;
+  }
+  .title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 18pt;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .title span { color: var(--gold); }
+  .dateline {
+    font-style: italic;
+    font-size: 7pt;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  /* CONTENT — three sections distributed evenly */
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 5.5pt;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 0.055in;
+    flex-shrink: 0;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid rgba(201,168,76,0.4);
+    margin-bottom: 0.045in;
+    flex-shrink: 0;
+  }
+
+  .drink {
+    display: block;
+    width: 100%;
+    padding-bottom: 0.055in;
+    margin-bottom: 0.055in;
+    border-bottom: 1px dashed rgba(201,168,76,0.2);
+    flex-shrink: 0;
+  }
+  .drink:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .drink-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 9pt;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .drink-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 4.5pt;
+    letter-spacing: 0.15em;
+    padding: 1px 3px;
+    border: 1px solid;
+    text-transform: uppercase;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 3px;
+    position: relative;
+    top: -1px;
+  }
+  .tag-scotch    { border-color: var(--crimson); color: var(--crimson); }
+  .tag-brazil    { border-color: #2a6b2a; color: #2a6b2a; }
+  .tag-shot      { border-color: #8a5a2a; color: #8a5a2a; }
+  .tag-tropical  { border-color: #1a6b6b; color: #1a6b6b; }
+  .tag-classic   { border-color: #6b4a1a; color: #6b4a1a; }
+  .tag-smoky     { border-color: #6b5a48; color: #6b5a48; }
+  .tag-spicy     { border-color: #b54020; color: #b54020; }
+  .tag-cachaca   { border-color: #2a6b2a; color: #2a6b2a; }
+  .tag-whiskey   { border-color: #9b6020; color: #9b6020; }
+  .tag-fruity    { border-color: #7a3a20; color: #7a3a20; }
+  .tag-citrus    { border-color: #7a6b10; color: #7a6b10; }
+  .tag-jager     { border-color: #1a5a1a; color: #1a5a1a; }
+  .tag-ourthing  { border-color: #5a2a5a; color: #5a2a5a; }
+  .tag-overdue   { border-color: #8a5a2a; color: #8a5a2a; }
+  .tag-candy     { border-color: #8a2a5a; color: #8a2a5a; }
+  .tag-rum       { border-color: #8a3010; color: #8a3010; }
+  .tag-tart      { border-color: #7a1a4a; color: #7a1a4a; }
+
+  .drink-desc {
+    font-style: italic;
+    font-size: 8pt;
+    color: var(--brown);
+    line-height: 1.48;
+  }
+  .drink-desc em {
+    font-style: normal;
+    font-weight: 600;
+    color: #3e2808;
+  }
+
+  /* Cans */
+  .can-item {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.05in;
+    flex-shrink: 0;
+  }
+  .can-item:last-child { margin-bottom: 0; }
+  .can-name {
+    font-family: 'Cinzel', serif;
+    font-size: 7.5pt;
+    color: var(--ink);
+  }
+  .can-desc {
+    font-style: italic;
+    font-size: 7pt;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 0.08in;
+    padding-top: 0.08in;
+    border-top: 1px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .footer-flags {
+    font-size: 6.5pt;
+    color: var(--muted);
+    font-style: italic;
+    letter-spacing: 0.12em;
+    margin-bottom: 1px;
+  }
+  .footer-quote {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 6pt;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  @media print {
+    body {
+      background: #2a2015;
+      padding: 0.1in;
+      margin: 0;
+      width: 4.2in;
+      height: 9.2in;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page {
+      margin: 0;
+      flex-shrink: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="corner-bl">✦</span>
+  <span class="corner-tr">✦</span>
+
+  <div class="header">
+    <div class="eyebrow">A Celebration in Her Honor</div>
+    <div class="title">For <span>Gabbi</span></div>
+    <div class="dateline">March 23rd &nbsp;·&nbsp; Cocktail Menu</div>
+  </div>
+
+  <div class="content">
+
+    <!-- SECTION 1: Signature Cocktails -->
+    <div class="section">
+      <div class="section-label">— Signature Cocktails —</div>
+
+      <div class="drink">
+        <div class="drink-name">The Pennington Cure <span class="drink-tag tag-scotch">Scotch</span> <span class="drink-tag tag-smoky">Smoky</span> <span class="drink-tag tag-spicy">Spicy</span></div>
+        <div class="drink-desc">Finally, a remedy for that famous Pennington Curse. A riff on the Penicillin built on <em>blended Scotch</em> shaken with <em>fresh lemon</em> and <em>honey-ginger syrup</em> — served under a cloud of <em>mango cold foam</em> with an <em>Islay Scotch</em> float sure to make you do a Scottish accent for the rest of the night.</div>
+      </div>
+
+      <div class="drink">
+        <div class="drink-name">Pomegranate Daiquiri <span class="drink-tag tag-rum">Rum</span> <span class="drink-tag tag-fruity">Fruity</span> <span class="drink-tag tag-tart">Tart</span></div>
+        <div class="drink-desc">The daiquiri, but make it mean something. <em>White rum</em> shaken with <em>PAMA pomegranate liqueur</em>, <em>agave</em>, and <em>fresh lime</em>. Tart, ruby red, and dangerously easy to have another.</div>
+      </div>
+
+      <div class="drink">
+        <div class="drink-name">Railed Smash <span class="drink-tag tag-whiskey">Whiskey</span> <span class="drink-tag tag-fruity">Fruity</span> <span class="drink-tag tag-citrus">Citrusy</span></div>
+        <div class="drink-desc">Named for the bar where this friendship started. <em>Jack Daniel's</em> shaken with an <em>Angry Orchard crisp apple reduction</em>, <em>fresh lemon</em>, and <em>honey</em>, muddled with <em>fresh apple</em> and crowned with <em>smoked cinnamon</em>. Working there sucked. This drink doesn't.</div>
+      </div>
+
+      <div class="drink">
+        <div class="drink-name">Batucada <span class="drink-tag tag-tropical">Tropical</span> <span class="drink-tag tag-cachaca">Cachaça</span> <span class="drink-tag tag-fruity">Fruity</span></div>
+        <div class="drink-desc">Brazil's national cocktail, done right. <em>Cachaça</em> over muddled <em>fresh lime</em> and <em>raw cane sugar</em>, brightened with a splash of <em>passion fruit</em>. Simple, punchy, undeniably Brazilian — like one half of the birthday girl herself.</div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Shots -->
+    <div class="section">
+      <hr class="section-divider">
+      <div class="section-label">— The Shot Menu —</div>
+
+      <div class="drink">
+        <div class="drink-name">Black Tea <span class="drink-tag tag-jager">Jägermeister</span> <span class="drink-tag tag-ourthing">Our Thing</span></div>
+        <div class="drink-desc">The shot Gabbi and Luke gave life to — ordered so many times at so many bars that the whole area eventually caught on. Equal parts <em>Jägermeister</em>, <em>peach schnapps</em>, and <em>sour mix</em>. Even if you claim to be a Jaeger hater, we're going to make you try it.</div>
+      </div>
+
+      <div class="drink">
+        <div class="drink-name">Pink Starburst <span class="drink-tag tag-overdue">Long Overdue</span> <span class="drink-tag tag-candy">Candy Shot</span></div>
+        <div class="drink-desc">Ordered last year, finally arrived. <em>Vanilla vodka</em>, <em>watermelon schnapps</em>, and <em>sour mix</em> — tastes exactly like the candy. Marcus couldn't stop this one.</div>
+      </div>
+
+      <div class="drink">
+        <div class="drink-name">Fruit Loop <span class="drink-tag tag-shot">Shot</span> <span class="drink-tag tag-fruity">Fruity</span></div>
+        <div class="drink-desc">One of the few good things we learned at RailYard. <em>Three Olives Loopy vodka</em>, <em>sour apple schnapps</em>, and <em>sour mix</em>. Dangerously drinkable, 100% worth it.</div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: The Fridge -->
+    <div class="section">
+      <hr class="section-divider">
+      <div class="section-label">— The Fridge —</div>
+
+      <div class="can-item">
+        <div class="can-name">Angry Orchard Crisp Apple</div>
+        <div class="can-desc">A classic hard apple cider.</div>
+      </div>
+
+      <div class="can-item">
+        <div class="can-name">St. Ambrose XR Cyser Mead</div>
+        <div class="can-desc">Apple mead brewed in Michigan.</div>
+      </div>
+
+      <div class="can-item">
+        <div class="can-name">Zero Sugar Long Drink</div>
+        <div class="can-desc">Finnish-style gin and citrus in a can.</div>
+      </div>
+
+      <div class="can-item">
+        <div class="can-name">Pabst Blue Ribbon</div>
+        <div class="can-desc">For Frank.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-flags">🇧🇷 &nbsp; Saúde &nbsp;·&nbsp; Sláinte &nbsp; 🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+    <div class="footer-quote">Happy Birthday, Gabbi — Please Use the Bathroom.</div>
+  </div>
+
+</div>
+</body>
+</html>
